@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak - LensaSenja</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>LensaSenja</h2>
+        <p>Photography Studio</p>
+        <nav>
+            <a href="lensa.html">Beranda</a>
+            <a href="tentang.html">Tentang</a>
+            <a href="layanan.html">Layanan</a>
+            <a href="galeri.html">Galeri</a>
+            <a href="media.html">Media</a>
+            <a href="kontak.html" aria-current="page">Kontak</a>
+        </nav>
+    </aside>
+    <main>
+        <section>
+            <h2>Hubungi Kami</h2>
+            <p>Ingin menggunakan jasa fotografi LensaSenja? Silakan hubungi kami.</p>
+            <p>WhatsApp: 0813-8159-4751</p>
+            <p>Email: lensasenja@gmail.com</p>
+            <a href="https://wa.me/6281381594751" target="_blank" rel="noopener noreferrer" class="tombol">
+                Hubungi WhatsApp
+            </a>
+        </section>
+
+        <section id="pesan">
+            <h2>Formulir Pemesanan</h2>
+            <p>
+                Isi data berikut untuk memesan jasa fotografi LensaSenja.
+                Semua kolom wajib diisi, kecuali Pesan Tambahan. Setelah
+                tombol dikirim, WhatsApp akan terbuka dengan rincian
+                pemesanan yang sudah terisi. Tekan kirim di WhatsApp untuk
+                menyelesaikan pemesanan.
+            </p>
+            <form id="formPemesanan" class="form-pemesanan" novalidate>
+                <div class="form-baris">
+                    <div class="form-grup">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" name="nama" autocomplete="name" required>
+                    </div>
+                    <div class="form-grup">
+                        <label for="email">Alamat Email</label>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+                    </div>
+                </div>
+                <div class="form-baris">
+                    <div class="form-grup">
+                        <label for="whatsapp">Nomor WhatsApp</label>
+                        <input type="tel" id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" required>
+                    </div>
+                    <div class="form-grup">
+                        <label for="layanan">Pilihan Layanan Fotografi</label>
+                        <select id="layanan" name="layanan" required>
+                            <option value="">-- Pilih Layanan --</option>
+                            <option value="Fotografi Pernikahan">Fotografi Pernikahan</option>
+                            <option value="Fotografi Wisuda">Fotografi Wisuda</option>
+                            <option value="Fotografi Keluarga">Fotografi Keluarga</option>
+                            <option value="Fotografi Produk">Fotografi Produk</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-baris">
+                    <div class="form-grup">
+                        <label for="tanggal">Tanggal Pemotretan</label>
+                        <input type="date" id="tanggal" name="tanggal" required>
+                    </div>
+                    <div class="form-grup">
+                        <label for="lokasi">Lokasi Pemotretan</label>
+                        <input type="text" id="lokasi" name="lokasi" required>
+                    </div>
+                </div>
+                <div class="form-grup">
+                    <label for="catatan">Pesan Tambahan</label>
+                    <textarea id="catatan" name="catatan" rows="4"></textarea>
+                </div>
+                <button type="submit" class="tombol">Kirim Pemesanan</button>
+                <p id="statusPemesanan" class="status-pemesanan" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; <span id="tahun"></span> LensaSenja. Semua Hak Dilindungi.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

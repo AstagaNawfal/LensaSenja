@@ -1,0 +1,478 @@
+
+/* PENGATURAN DASAR */
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f1eb;
+    color: #333333;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background-color: #795548;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px 15px;
+}
+
+.sidebar h2 {
+    color: white;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.sidebar p {
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+/* MENU NAVIGASI */
+
+.sidebar nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+}
+
+.sidebar nav a:hover {
+    background-color: #5d4037;
+}
+
+.sidebar nav a[aria-current="page"] {
+    background-color: #5d4037;
+    font-weight: bold;
+}
+
+/* KONTEN UTAMA */
+
+main {
+    margin-left: 220px;
+    padding: 15px;
+}
+
+/* SECTION */
+
+section {
+    background-color: white;
+    margin: 20px auto;
+    padding: 30px;
+    width: 90%;
+    border-radius: 8px;
+    scroll-margin-top: 15px;
+}
+
+section h2 {
+    color: #795548;
+}
+
+/* BERANDA */
+
+.beranda {
+    background-color: #e8d8c8;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.beranda h1 {
+    color: #795548;
+}
+
+/* TOMBOL */
+
+.tombol {
+    display: inline-block;
+    background-color: #795548;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.tombol:hover {
+    background-color: #5d4037;
+}
+
+/* LAYANAN */
+
+.layanan {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background-color: #f5f1eb;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.card h3 {
+    color: #795548;
+}
+
+/* GALERI FOTO */
+
+.galeri {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.galeri img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* VIDEO */
+
+.media {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+video {
+    width: 100%;
+    border-radius: 5px;
+}
+
+/* AUDIO */
+
+.audio {
+    background-color: #f5f1eb;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+audio {
+    width: 100%;
+}
+
+/* FOOTER */
+
+footer {
+    margin-left: 220px;
+    background-color: #795548;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* TAMPILAN HP */
+
+@media screen and (max-width: 600px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sidebar nav a {
+        margin: 3px;
+    }
+
+    main {
+        margin-left: 0;
+    }
+
+    footer {
+        margin-left: 0;
+    }
+
+    .galeri {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .layanan,
+    .media {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        width: 95%;
+        padding: 20px;
+    }
+
+}
+
+/* HERO SLIDESHOW */
+
+.beranda {
+    position: relative;
+    height: 450px;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #333;
+}
+
+/* Tempat foto slideshow */
+.slider {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+/* Foto slideshow */
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+/* Foto yang sedang aktif */
+.slide.active {
+    opacity: 1;
+}
+
+/* Lapisan gelap foto */
+.beranda::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+/* Tulisan hero */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    color: white;
+    font-size: 35px;
+}
+
+.hero-content p {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+/* Tombol hero */
+.hero-content .tombol {
+    background-color: #795548;
+}
+
+.hero-content .tombol:hover {
+    background-color: #5d4037;
+}
+
+/* Tampilan HP */
+@media screen and (max-width: 600px) {
+
+    .beranda {
+        height: 350px;
+    }
+
+    .hero-content h1 {
+        font-size: 25px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+}
+
+/* FORM PEMESANAN */
+
+/* Panel formulir bernuansa cream di dalam section putih */
+.form-pemesanan {
+    margin-top: 20px;
+    padding: 25px;
+    background-color: #fdfaf6;
+    border: 1px solid #e8d8c8;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(121, 85, 72, 0.06);
+}
+
+/* Aksen garis cokelat di bawah judul formulir */
+#pesan h2 {
+    position: relative;
+    padding-bottom: 10px;
+}
+
+#pesan h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 55px;
+    height: 3px;
+    background-color: #795548;
+    border-radius: 2px;
+}
+
+#pesan > p {
+    color: #6b5b52;
+}
+
+.form-baris {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 18px;
+}
+
+.form-grup {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.form-grup label {
+    color: #795548;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.form-grup input,
+.form-grup select,
+.form-grup textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #e0d3c6;
+    border-radius: 6px;
+    background-color: #fffdf9;
+    color: #333333;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-grup input::placeholder,
+.form-grup textarea::placeholder {
+    color: #a89a90;
+}
+
+.form-grup input:hover,
+.form-grup select:hover,
+.form-grup textarea:hover {
+    border-color: #c9b6a6;
+}
+
+.form-grup input:focus,
+.form-grup select:focus,
+.form-grup textarea:focus {
+    outline: none;
+    border-color: #795548;
+    box-shadow: 0 0 0 3px rgba(121, 85, 72, 0.15);
+}
+
+/* Panah select cokelat agar serasi dengan tema */
+.form-grup select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23795548' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+.form-pemesanan .input-error {
+    border-color: #b3261e;
+    background-color: #fff8f6;
+}
+
+.form-pemesanan button.tombol {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    padding: 12px 24px;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-pemesanan button.tombol:hover {
+    box-shadow: 0 4px 12px rgba(93, 64, 55, 0.25);
+}
+
+.status-pemesanan {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.status-pemesanan:not(:empty) {
+    padding: 10px 12px;
+    border-radius: 5px;
+}
+
+.status-pemesanan.error {
+    color: #a33a2f;
+    background-color: #fdf1ee;
+    border-left: 3px solid #a33a2f;
+}
+
+.status-pemesanan.sukses {
+    color: #5d4037;
+    background-color: #f5f1eb;
+    border-left: 3px solid #795548;
+}
+
+.status-pemesanan a {
+    color: #5d4037;
+    font-weight: bold;
+}
+
+@media screen and (max-width: 800px) {
+
+    .form-baris {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    .form-pemesanan {
+        padding: 18px 15px;
+    }
+
+    .form-pemesanan button.tombol {
+        width: 100%;
+        text-align: center;
+    }
+
+}
